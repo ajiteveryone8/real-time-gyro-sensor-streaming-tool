@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gyro Dashboard</title>
+
+  <style>
+    :root { --gap: 14px; }
+    body { font-family: Arial, sans-serif; padding: 18px; background: #fff; }
+    h2 { margin: 0 0 14px 0; }
+    .row { display: flex; gap: var(--gap); flex-wrap: wrap; align-items: stretch; }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 12px 14px;
+      min-width: 280px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .value-line { font-size: 22px; margin: 6px 0; }
+    .muted { color: #666; font-size: 13px; }
+    label { font-size: 14px; }
+    input[type="number"] { width: 70px; padding: 4px 6px; margin-left: 6px; }
+    button { padding: 6px 10px; margin-right: 8px; cursor: pointer; }
+    .btns { margin-top: 10px; display:flex; gap: 8px; flex-wrap: wrap; }
+    canvas { max-width: 100%; }
+    .hint { margin-top: 8px; font-size: 12px; color: #666; }
+    .ok { color: #137333; font-weight: bold; }
+    .bad { color: #b00020; font-weight: bold; }
+  </style>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Zoom / pan plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+</head>
+
+<body>
+  <h2>Gyro Live Dashboard</h2>
+
+  <div class="row">
+    <div class="card">
+      <div class="value-line">X: <span id="x">-</span></div>
+      <div class="value-line">Y: <span id="y">-</span></div>
+      <div class="value-line">Z: <span id="z">-</span></div>
+
+      <div class="muted" style="margin-top:10px;">
+        WebSocket: <span id="wsState" class="bad">CONNECTING</span><br/>
+        Rate: <span id="rateHz">0.0</span> Hz
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; gap: 18px; flex-wrap: wrap; align-items: center;">
+        <div>
+          <label>Window (sec):
+            <input id="windowSec" type="number" min="1" max="300" step="1" value="20" />
+          </label>
+        </div>
+
+        <div>
+          <label>Max FPS:
+            <input id="maxFps" type="number" min="1" max="60" step="1" value="20" />
+          </label>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button id="btnPause">Pause</button>
+        <button id="btnClear">Clear Chart</button>
+        <button id="btnResetZoom">Reset Zoom</button>
+      </div>
+
+      <div class="hint">
+        Tip: set Window=10–30 sec. Max FPS limits chart redraw load.<br/>
+        Zoom: mouse wheel / pinch. Pan: <b>CTRL + drag</b>.
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:14px;">
+    <canvas id="gyroChart" height="600"></canvas>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
